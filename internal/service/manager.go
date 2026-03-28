@@ -26,11 +26,13 @@ func NewManager() *Manager {
 func (m *Manager) Broadcast() {
 	for msg := range m.Req {
 		message := FormatMessage(msg)
+		m.mu.Lock()
 		m.sendMessages(message)
+		m.mu.Unlock()
 	}
 }
 
-func (m *Manager) AddUser(user User) bool {
+func (m *Manager) UserLogin(user User) bool {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if _, ok := m.Conns[user.Name]; ok {
@@ -55,8 +57,6 @@ func (m *Manager) UserLogout(username string) {
 }
 
 func (m *Manager) sendMessages(msg string) {
-	m.mu.RLock()
-	defer m.mu.RUnlock()
 	m.MessageHistory = append(m.MessageHistory, msg)
 
 	for _, c := range m.Conns {
