@@ -29,6 +29,7 @@ func (u *User) Broadcast(counter *atomic.Int32) {
 		)
 	}
 
+	// We increment the counter to add capacity for connection limit
 	counter.Add(1)
 }
 
