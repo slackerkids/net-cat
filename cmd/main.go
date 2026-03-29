@@ -29,6 +29,8 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	defer application.Stop()
+
 	err = application.Start()
 	if err != nil {
 		log.Fatal(err)

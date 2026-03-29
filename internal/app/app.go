@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"log"
 	"net"
 
 	"01.tomorrow-school.ai/git/bsagidan/net-cat.git/internal/service"
@@ -18,6 +19,7 @@ func New(port string, limit int) (*App, error) {
 	if err != nil {
 		return nil, fmt.Errorf("app new net listen: %w", err)
 	}
+	log.Println("Listening on the port:", port)
 
 	return &App{
 		server: server,
@@ -37,4 +39,8 @@ func (a *App) Start() error {
 		}
 		go transport.AcceptConn(conn, manager)
 	}
+}
+
+func (a *App) Stop() {
+	a.server.Close()
 }

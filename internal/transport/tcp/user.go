@@ -29,7 +29,7 @@ func (u *User) Broadcast(counter *atomic.Int32) {
 		)
 	}
 	u.manager.UserLogout(u.Name)
-	
+
 	// We increment the counter to add capacity for connection limit
 	counter.Add(1)
 }

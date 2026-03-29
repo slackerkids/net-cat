@@ -35,6 +35,7 @@ func (t *TCPTransport) AcceptConn(conn net.Conn, manager *service.Manager) {
 	sc := bufio.NewScanner(conn)
 	sc.Scan()
 	name = sc.Text()
+
 	user := &User{
 		User: model.User{
 			Name: name,
@@ -42,10 +43,7 @@ func (t *TCPTransport) AcceptConn(conn net.Conn, manager *service.Manager) {
 		Conn:    conn,
 		manager: manager,
 	}
-	if !manager.UserLogin(service.User{
-		User:   user.User,
-		Sender: user,
-	}) {
+	if !manager.UserLogin(service.User{User: user.User, Sender: user}) {
 		conn.Close()
 		return
 	}
