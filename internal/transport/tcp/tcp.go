@@ -23,11 +23,13 @@ func NewTCPTransport(limit int) *TCPTransport {
 }
 
 func (t *TCPTransport) AcceptConn(conn net.Conn, manager *service.Manager) {
-	if t.IsFull() {
+	availableSlots := t.connectionLimit.Add(-1)
+	defer t.connectionLimit.Add(1)
+
+	if availableSlots < 0 {
 		conn.Close()
 		return
 	}
-	t.connectionLimit.Add(-1)
 
 	conn.Write(assets.Logo)
 
@@ -49,8 +51,4 @@ func (t *TCPTransport) AcceptConn(conn net.Conn, manager *service.Manager) {
 	}
 
 	go user.Broadcast(t.connectionLimit)
-}
-
-func (t *TCPTransport) IsFull() bool {
-	return t.connectionLimit.Load() <= 0
 }
